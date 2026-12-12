@@ -89,6 +89,6 @@ if __name__ == "__main__":
     daftar.prepend(4)
     daftar.prepend(3)
 
-    print(daftar)  # 5 -> 10 -> 20
+    print(daftar)  # 3 -> 4 -> 5 -> 10 -> 20 -> 30 -> 40 -> 50
     daftar.remove(10)
-    print(daftar)  # 5 -> 20
+    print(daftar)  # 3 -> 4 -> 5 -> 20 -> 30 -> 40 -> 50
