@@ -1,22 +1,19 @@
 from __future__ import annotations
-from typing import Generic, Iterator, TypeVar
 
 
-T = TypeVar("T")
-
-class Node(Generic[T]):
-    def __init__(self, value: T) -> None:
-        self.value = value
-        self.next: Node[T] | None = None
+class Node:
+    def __init__(self, value: int) -> None:
+        self.value: int = value
+        self.next: Node | None = None
 
 
-class LinkedList(Generic[T]):
+class LinkedList:
     def __init__(self) -> None:
-        self.head: Node[T] | None = None
-        self.tail: Node[T] | None = None
+        self.head: Node | None = None
+        self.tail: Node | None = None
         self._size = 0
 
-    def prepend(self, value: T) -> None:
+    def prepend(self, value: int) -> None:
         node = Node(value)
         node.next = self.head
         self.head = node
@@ -26,7 +23,7 @@ class LinkedList(Generic[T]):
 
         self._size += 1
 
-    def append(self, value: T) -> None:
+    def append(self, value: int) -> None:
         node = Node(value)
 
         if self.tail is None:
@@ -38,7 +35,7 @@ class LinkedList(Generic[T]):
 
         self._size += 1
 
-    def contains(self, value: T) -> bool:
+    def contains(self, value: int) -> bool:
         current = self.head
         while current is not None:
             if current.value == value:
@@ -46,8 +43,8 @@ class LinkedList(Generic[T]):
             current = current.next
         return False
 
-    def remove(self, value: T) -> bool:
-        previous: Node[T] | None = None
+    def remove(self, value: int) -> bool:
+        previous: Node | None = None
         current = self.head
 
         while current is not None:
@@ -68,7 +65,7 @@ class LinkedList(Generic[T]):
 
         return False
 
-    def __iter__(self) -> Iterator[T]:
+    def __iter__(self):
         current = self.head
         while current is not None:
             yield current.value
@@ -82,10 +79,15 @@ class LinkedList(Generic[T]):
 
 
 if __name__ == "__main__":
-    daftar = LinkedList[int]()
+    daftar = LinkedList()
     daftar.append(10)
     daftar.append(20)
+    daftar.append(30)
+    daftar.append(40)
+    daftar.append(50)
     daftar.prepend(5)
+    daftar.prepend(4)
+    daftar.prepend(3)
 
     print(daftar)  # 5 -> 10 -> 20
     daftar.remove(10)
